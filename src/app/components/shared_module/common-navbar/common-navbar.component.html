@@ -1,0 +1,38 @@
+<div class="top_bar">
+  <p> सतनाम हे सतपुरष  </p>
+</div>
+
+<mat-toolbar color="primary" class="home-navbar sticky-navbar">
+  <div class="logo">
+    <img src="images\satnam trast logo copy.png" alt="Logo" class="logo-img" />
+    Satnam <span>Trust</span>
+  </div>
+
+  <button mat-icon-button class="menu-toggle" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <nav class="nav-links" [class.active]="isMenuOpen">
+    
+    <button [routerLink]="['/home']">Home</button>
+<button [routerLink]="['/membership']">Membership</button>
+<button [routerLink]="['/weBuild']">We Build</button>
+    <!-- <button [routerLink]="['/userDashboard']">Dashboard</button> -->
+    <button [routerLink]="['/aboutDetail']">About</button>
+
+    <!-- <button [routerLink]="['/registration']">Registration</button> -->
+    <!-- <button [routerLink]="['/userDashboard']">Projects</button> -->
+
+    <!-- Show login if not logged in -->
+  <button mat-button *ngIf="!isLoggedIn" (click)="openLoginDialog()">
+    Login
+  </button>
+
+  <!-- Show logout if logged in -->
+  <button mat-button *ngIf="isLoggedIn" (click)="logout()">
+    Logout
+  </button>
+
+    
+  </nav>
+</mat-toolbar>

@@ -1,0 +1,116 @@
+import { Component } from '@angular/core';
+import {FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors,} from '@angular/forms';
+import { DataService } from 'src/app/services/data.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { RegistrationSuccessDialogComponent } from '../registration-success-dialog/registration-success-dialog.component';
+
+@Component({
+  selector: 'app-registration',
+  templateUrl: './registration.component.html',
+  styleUrl: './registration.component.scss',
+})
+export class RegistrationComponent {
+  registrationForm: FormGroup;
+  selectedImage!: File;
+  today: Date = new Date();
+
+  constructor(
+    private fb: FormBuilder,
+    private dataService: DataService,
+    private snackBar: MatSnackBar,
+    private router: Router,
+    private dialog: MatDialog
+  ) {
+    this.registrationForm = this.fb.group({
+      firstName: [
+        '',
+        [Validators.required, Validators.pattern('^[A-Za-zऀ-ॿ ]+$')],
+      ],
+      lastName: [
+        '',
+        [Validators.required, Validators.pattern('^[A-Za-zऀ-ॿ ]+$')],
+      ],
+      gender: ['', Validators.required],
+      dob: ['', Validators.required],
+      occupation: [
+        '',
+        [Validators.required, Validators.pattern('^[A-Za-zऀ-ॿ ]+$')],
+      ],
+      mobile_no: [
+        '',
+        [Validators.required, Validators.pattern(/^[6-9]\d{9}$/)],
+      ],
+      email: ['', [Validators.required, Validators.email]],
+      aadhar_no: ['', [Validators.required, Validators.pattern(/^\d{12}$/)]],
+      pan_no: [
+        '',
+        [Validators.required, Validators.pattern(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/)],
+      ],
+      address: ['', Validators.required],
+      password: [
+        '',
+        [
+          Validators.required,
+          // Validators.pattern(
+          //   /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/
+          // ),
+        ],
+      ],
+      confirmPassword: ['', Validators.required],
+      terms: [false, Validators.requiredTrue],
+    });
+  }
+
+  passwordMatchValidator(form: AbstractControl): ValidationErrors | null {
+    const password = form.get('password')?.value;
+    const confirmPassword = form.get('confirmPassword')?.value;
+    if (password && confirmPassword && password !== confirmPassword) {
+      form.get('confirmPassword')?.setErrors({ mismatch: true });
+      return { mismatch: true };
+    }
+    return null;
+  }
+
+  onSubmit() {
+    if (this.registrationForm.valid) {
+      this.registrationForm.reset();
+      const dialogRef = this.dialog.open(RegistrationSuccessDialogComponent);
+
+      dialogRef.afterClosed().subscribe(() => {
+        this.router.navigate(['/home']);
+      });
+    }
+  }
+
+  onFileSelected(event: any) {
+    if (event.target.files.length > 0) {
+      this.selectedImage = event.target.files[0];
+    }
+  }
+
+  allowAlphabetsOnly(event: KeyboardEvent): void {
+    const charCode = event.key;
+    const isAlphabet = /^[a-zA-Z\s]*$/.test(charCode);
+    if (!isAlphabet) {
+      event.preventDefault();
+    }
+  }
+
+  allowNumbersOnly(event: KeyboardEvent): void {
+    const charCode = event.key;
+    const isNumber = /^[0-9]*$/.test(charCode);
+    if (!isNumber) {
+      event.preventDefault();
+    }
+  }
+
+  onClear(): void {
+    this.registrationForm.reset();
+  }
+
+  onClose(): void {
+    console.log('Form closed');
+  }
+}

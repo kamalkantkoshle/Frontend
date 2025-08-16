@@ -1,0 +1,136 @@
+<!-- Top Navigation -->
+<!-- <mat-toolbar color="primary" class="user-bar">
+  <button mat-icon-button class="menu-toggle" (click)="toggleMenu()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="toolbar-spacer"></span>
+
+  <button mat-button [routerLink]="['/userDashboard']">Dashboard</button>
+  <button mat-button [routerLink]="['/membership']">Membership</button>
+  <a mat-button href="#profile">Profile</a>
+  <a mat-button href="#payments">Payments</a>
+  <a mat-button href="#plans">Plans</a>
+</mat-toolbar> -->
+
+<section id="profile" class="profile-section">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title class="mat-card-title">My Profile</mat-card-title>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="profile-container">
+        <!-- Left: Image & Name -->
+        <div class="profile-left">
+          <img
+            [src]="userDetails?.image || 'assets/default-avatar.png'"
+            alt="Profile Image"
+            class="profile-image"
+          />
+          <h3 class="profile-name">
+            {{ userDetails?.first_name }} {{ userDetails?.last_name }}
+          </h3>
+        </div>
+
+        <!-- Right: Details -->
+        <div class="profile-right">
+          <p><b>User ID:</b> {{ userDetails?.user_id }}</p>
+          <p><b>Email:</b> {{ userDetails?.email }}</p>
+          <p><b>Mobile:</b> {{ userDetails?.mobile_no }}</p>
+          <p><b>Address:</b> {{ userDetails?.address }}</p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>
+
+
+<!-- Payments Section -->
+<section id="payments" class="payments-section">
+  <mat-card-header>
+    <mat-card-title class="mat-card-title">My Payments</mat-card-title>
+  </mat-card-header>
+
+  <mat-card>
+    <mat-card-content>
+      <table mat-table [dataSource]="payments" class="mat-elevation-z1">
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef> Amount </th>
+          <td mat-cell *matCellDef="let p" class="amount">{{ p.amount }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef> Date </th>
+          <td mat-cell *matCellDef="let p">{{ p.payment_date | date }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="['amount', 'date']"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['amount', 'date']"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="paginator">
+    <mat-paginator
+      [length]="totalPayments"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPageChange($event)"
+    ></mat-paginator>
+  </div>
+</section>
+
+<!-- Plans Section -->
+<section id="plans" class="plans-section">
+  <mat-card-header>
+    <mat-card-title class="mat-card-title">Our Plans</mat-card-title>
+  </mat-card-header>
+
+  <mat-card>
+    <mat-card-content class="pricing-plans">
+      <!-- Daily Plan -->
+      <mat-card class="plan">
+        <mat-card-title>Daily</mat-card-title>
+        <div class="price">₹1 <span>प्रति दिन</span></div>
+        <ul>
+          <li>सतनाम ट्रस्ट सदस्यता</li>
+          <li>सदस्यता पहचान पत्र</li>
+          <li>सेवा कार्यों में भागीदारी</li>
+          <li>शिक्षा व करियर सहायता</li>
+          <li>स्वास्थ्य व कल्याण सुविधाएं</li>
+        </ul>
+        <button mat-raised-button color="primary">Choose Daily</button>
+      </mat-card>
+
+      <!-- Monthly Plan -->
+      <mat-card class="plan popular">
+        <div class="popular-tag">Most Popular</div>
+        <mat-card-title>Monthly</mat-card-title>
+        <div class="price">₹30 <span>प्रति महीने</span></div>
+        <ul>
+          <li>सतनाम ट्रस्ट सदस्यता</li>
+          <li>सदस्यता पहचान पत्र</li>
+          <li>सेवा कार्यों में भागीदारी</li>
+          <li>शिक्षा व करियर सहायता</li>
+          <li>स्वास्थ्य व कल्याण सुविधाएं</li>
+        </ul>
+        <button mat-raised-button color="accent">Choose Monthly</button>
+      </mat-card>
+
+      <!-- Annual Plan -->
+      <mat-card class="plan">
+        <mat-card-title>Annual</mat-card-title>
+        <div class="price">₹365 <span>प्रति वर्ष</span></div>
+        <ul>
+          <li>सतनाम ट्रस्ट सदस्यता</li>
+          <li>सदस्यता पहचान पत्र</li>
+          <li>सेवा कार्यों में भागीदारी</li>
+          <li>शिक्षा व करियर सहायता</li>
+          <li>स्वास्थ्य व कल्याण सुविधाएं</li>
+        </ul>
+        <button mat-raised-button color="primary">Choose Annual</button>
+      </mat-card>
+    </mat-card-content>
+  </mat-card>
+</section>

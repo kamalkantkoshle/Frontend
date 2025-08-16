@@ -1,0 +1,128 @@
+/* TOP BAR */
+.top_bar {
+  // background-color: #9ad5e5;
+  margin-top: 10px;
+  text-align: center;
+  padding: 5px 10px;
+  font-weight: bold;
+  font-size: 1.7rem;
+  color: green;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  @media (max-width: 576px) {
+    font-size: 1rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+}
+
+/* NAVBAR */
+.home-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  background-color: rgb(75, 54, 194);
+  flex-wrap: wrap;
+
+  .logo {
+    color: white;
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    .logo-img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    span {
+      color: #ffeb3b;
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    font-size: medium;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    button {
+      background: none;
+      border: none;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+      color: white;
+    }
+
+    .nav-links {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      display: none;
+      padding: 1rem 0;
+
+      &.active {
+        display: flex;
+      }
+
+      button {
+        width: 100%;
+        text-align: left;
+        padding: 8px 1rem;
+      }
+    }
+  }
+}
+
+/* STICKY */
+.sticky-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.sticky-marquee {
+  position: sticky;
+  top: 56px;
+  z-index: 999;
+}
+
+/* MARQUEE */
+.marquee-wrapper {
+  background-color: #ffc107;
+  padding: 5px 0;
+
+  .announcement-bar {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #000;
+    white-space: nowrap;
+
+    @media (max-width: 576px) {
+      font-size: 1rem;
+    }
+  }
+}
+
